@@ -43,16 +43,16 @@ mkdir server_logs user_logs event_logs
 
 # 5. Copy all server log files (files with "server" in the name AND a .log extension) from ./data/raw to ./data/processed/server_logs
 echo "Moving server files"
-cp -v ../raw/rawdata/*server*.log ./server_logs/
+cp -v ../raw/*server*.log ./server_logs/
 
 # 6. Repeat the above step for user logs and event logs
 echo "Moving log files"
-cp -v ../raw/rawdata/*user*.log ./user_logs/
-cp -v ../raw/rawdata/*event*.log ./event_logs/
+cp -v ../raw/*user*.log ./user_logs/
+cp -v ../raw/*event*.log ./event_logs/
 
 # 7. For user privacy, remove all files containing IP addresses (files with "ipaddr" in the filename) from ./data/raw and ./data/processed/user_logs
 echo "Removing ipaddr files"
-rm -v ../raw/rawdata/*ipaddr*
+rm -v ../raw/*ipaddr*
 rm -v ./user_logs/*ipaddr*
 
 # 8. Create a file named ./data/inventory.txt that lists all the files in the subfolders of ./data/processed
